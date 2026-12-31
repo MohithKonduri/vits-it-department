@@ -26,13 +26,11 @@ interface EventsData {
 
 const events: EventsData = {
     upcoming: [
-        
-        
-         {
-            title: 'Farewell for 2026 passouts',
-            date: 'March 2026',
+        {
+            title: 'Department Day 2027',
+            date: 'January 2027',
             type: 'Department event',
-            participants: 'III & IV year students',
+            participants: 'II, III & IV year students',
             organisedby: 'Department of IT',
         },
     ],
