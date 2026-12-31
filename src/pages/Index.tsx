@@ -1,31 +1,92 @@
-import React, { useState } from 'react';
-import Layout from '../components/Layout';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import React, { useState, useEffect } from "react";
+import Layout from "../components/Layout";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+
+type EventItem = {
+  text: string;
+  link?: string;
+};
+
+const events: EventItem[] = [
+  {
+    text: "2026-27 Academic Year II, III, IV Students Class work Commence from 06-07-2026",
+    link:
+      "https://drive.google.com/file/d/1CFpyDJLZJ1LsSCYXvdKssYWoTHjyq1_D/view?usp=sharing",
+  },
+];
 
 const Index = () => {
   const [isGoalDialogOpen, setIsGoalDialogOpen] = useState(false);
 
-  //Events 
-  const events = [
-    "Department Day: 7th February 2026","Alumni Meet: 7th February 2026"
+  const placementImages = [
+    "/Placements/pi.png",
+    "/Placements/S1.png",
+    "/Placements/s2.png",
   ];
 
+  const [currentImage, setCurrentImage] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % placementImages.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <Layout>
-      {/* Marquee Events Section */}
-      
+      <Layout>
+
+      {/* Marquee Events */}
       <div className="bg-blue border-y-2 border-yellow-400 py-2 overflow-hidden relative">
-        <div className="flex animate-marquee whitespace-nowrap"> <span className="md:px-16 text-purple-600 font-bold">Upcoming Events : </span>
+
+        <div className="flex animate-marquee whitespace-nowrap">
+
+          <span className="md:px-16 text-purple-600 font-bold flex-shrink-0">
+            Notice to Students :
+          </span>
+
           {[...events, ...events].map((event, idx) => (
-            <span key={idx} className="text-yellow-800 font-semibold mx-4 flex-shrink-0">
-              📢 {event}
+            <span
+              key={idx}
+              className="text-yellow-800 font-semibold mx-4 flex-shrink-0"
+            >
+              📢{" "}
+              {event.link ? (
+                <Link
+                  to={event.link}
+                  target="_blank"
+                  className="hover:text-red-600 underline"
+                >
+                  {event.text}
+                </Link>
+              ) : (
+                event.text
+              )}
             </span>
           ))}
+
         </div>
       </div>
 
+      {/* Hero Section */}
+      {/* Hero Section starts here */}
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-department-purple/10 to-department-blue/10 md:py-12 transform-gpu will-change-auto">
           
@@ -62,11 +123,28 @@ const Index = () => {
               <h3 className="text-4xl md:text-3xl font-bold text-department-purple leading-tight transform-gpu will-change-auto text-center">
                 Placement Insights
               </h3>
-              <img 
-                src="/pi.png" 
-                alt="IT Department" 
-                className="rounded-lg shadow-2xl w-full h-auto transform-gpu will-change-auto"
-              />
+              <div className="relative w-full">
+                <img
+                    src={placementImages[currentImage]}
+                    alt="Placement Insights"
+                    className="rounded-lg shadow-2xl w-full h-[350px] object-cover transition-all duration-700"
+                />
+
+                {/* Dots Indicator */}
+                <div className="flex justify-center mt-4 space-x-2">
+                  {placementImages.map((_, index) => (
+                      <button
+                          key={index}
+                          onClick={() => setCurrentImage(index)}
+                          className={`h-3 w-3 rounded-full ${
+                              currentImage === index
+                                  ? "bg-department-purple"
+                                  : "bg-gray-300"
+                          }`}
+                      />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -113,7 +191,7 @@ const Index = () => {
                 <div>
                   <h2 className="text-2xl font-semibold text-blue-700 mb-2">Vision</h2>
                   <p className="text-gray-700 text-lg">
-                    To emerge as a premier center for education and research in computer science and engineering and in transforming students into innovative professionals of contemporary and future technologies to cater the global needs of human resources for IT and ITES companies.
+                    The department aims to produce globally competent graduates to meet the ever changing needs of the IT industry through contemporary knowledge and moral values.
                   </p>
                 </div>
 
@@ -121,16 +199,16 @@ const Index = () => {
                   <h2 className="text-2xl font-semibold text-blue-700 mb-2">Mission</h2>
                   <ul className="list-disc pl-6 text-gray-700 text-lg space-y-2">
                     <li>
-                      To produce excellent computer science professionals by imparting quality training, hands-on experience, and value-based education.
+                      To Provide a holistic learning environment to students for professional development and ethical practices.
                     </li>
                     <li>
-                      To strengthen links with industry through collaborative partnerships in research & product development and student internships.
+                      To Train the students to be industry ready and to have multidisciplinary skills as an individual and as a team.
                     </li>
                     <li>
-                      To promote research-based projects and activities among the students in the emerging areas of technology.
+                      To impart skills beyond university prescribed to transform students into a well- rounded IT professional.
                     </li>
                     <li>
-                      To explore opportunities for skill development in the application of computer science among rural and underprivileged populations.
+                      To continuously engage in research and projects development, use of emerging technologies to attain self-sustainability.
                     </li>
                   </ul>
                 </div>
@@ -140,21 +218,21 @@ const Index = () => {
                   <div>
                     <dt className="font-bold text-indigo-600">PSO1: Professional Skills</dt>
                     <dd className="text-gray-700">
-                      Learn the basic concepts of Computer Science and Engineering and apply them to areas like Data Structures, Operating Systems, Computer Organization, Computer Networks, and Information Security in the design and implementation of complex systems.
+                      Shall have expertise on the evolving technologies like Python, Machine Learning, Deep Learning, Internet of Things (IOT), Data Science, Full stack development, Cyber Security, Big Data, Mobile Apps etc.
                     </dd>
                   </div>
 
                   <div>
                     <dt className="font-bold text-indigo-600">PSO2: Problem-Solving Skills</dt>
                     <dd className="text-gray-700">
-                      Provide solutions to complex Computer Science and Engineering problems using the latest hardware and software tools, along with analytical skills, to arrive at cost-effective and appropriate solutions.
+                      An ability to Analyze, Design and Develop appropriate IT solutions.
                     </dd>
                   </div>
 
                   <div>
                     <dt className="font-bold text-indigo-600">PSO3: Entrepreneurship Skills and Career Management</dt>
                     <dd className="text-gray-700">
-                      Demonstrate social awareness, environmental wisdom, and ethical responsibility to lead a successful career and sustain a passion for real-world applications using optimal resources as an entrepreneur.
+                      Understand software engineering practices and hardware integration for developing solutions to real world problems over multi-disciplinary domains
                     </dd>
                   </div>
                 </dl>

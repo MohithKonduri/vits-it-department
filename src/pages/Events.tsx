@@ -26,18 +26,21 @@ interface EventsData {
 
 const events: EventsData = {
     upcoming: [
-        
-        
-         {
-            title: 'Alumni Meet',
-            date: '7th February 2026',
-            type: 'Meet',
-            participants: 'Alumni',
+        {
+            title: 'Department Day 2027',
+            date: 'January 2027',
+            type: 'Department event',
+            participants: 'II, III & IV year students',
             organisedby: 'Department of IT',
         },
     ],
     past: [
-        
+         {
+            title: ' Department-Day & Alumni Meet 2026',
+            date: '7th Febuary 2026 ',
+            description: 'Celebrating legacy, connection, and excellence.',
+            images: ['/dept-day.jpeg'],
+        },
         {
             title: ' Attending FoundersFest 2025',
             date: '31st December 2025 ',
